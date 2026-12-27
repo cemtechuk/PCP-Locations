@@ -95,7 +95,7 @@ if ($info['exch_lat'] && $info['exch_lng']) {
             </thead>
             <tbody>
                 <?php foreach ($cabinets as $cab): ?>
-                <tr onclick="window.location.href='/cabinet/<?= $cab['id'] ?>'"
+                <tr onclick="window.location.href='<?= cabinet_path($cab) ?>'"
                     style="cursor:pointer;">
                     <td>
                         <span class="cab-id"><?= esc($cab['cab']) ?></span>

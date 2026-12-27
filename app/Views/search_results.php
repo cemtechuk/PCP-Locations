@@ -91,7 +91,7 @@
                             <?php endif ?>
                         </td>
                         <td>
-                            <a href="/cabinet/<?= $cab['id'] ?>" class="btn btn-sm btn-outline-primary">
+                            <a href="<?= cabinet_path($cab) ?>" class="btn btn-sm btn-outline-primary">
                                 Details
                             </a>
                         </td>

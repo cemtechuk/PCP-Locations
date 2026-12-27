@@ -154,7 +154,7 @@ GET /api/v1/exchanges?limit=0</pre>
       "lat": 51.545100,
       "lng": -0.055900,
       "notes": null,
-      "url": "https://pcplocations.dcg-web.com:8088/cabinet/1234"
+      "url": "https://pcplocations.dcg-web.com:8088/cabinet/CL/HACKNEY/P1"
     },
     ...
   ]
@@ -184,7 +184,7 @@ GET /api/v1/exchanges?limit=0</pre>
     "lat": 51.545100,
     "lng": -0.055900,
     "notes": null,
-    "url": "https://pcplocations.dcg-web.com:8088/cabinet/1234"
+    "url": "https://pcplocations.dcg-web.com:8088/cabinet/CL/HACKNEY/P1"
   }
 }</pre>
             </div>
@@ -213,7 +213,7 @@ GET /api/v1/exchanges?limit=0</pre>
       "lat": 51.545100,
       "lng": -0.055900,
       "notes": null,
-      "url": "https://pcplocations.dcg-web.com:8088/cabinet/1234"
+      "url": "https://pcplocations.dcg-web.com:8088/cabinet/CL/HACKNEY/P1"
     }
   ],
   "count": 1

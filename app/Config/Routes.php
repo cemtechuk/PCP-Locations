@@ -51,6 +51,7 @@ $routes->group('', ['filter' => 'editor'], function($routes) {
     $routes->post('/cabinet/create', 'CabinetController::store');
     $routes->get('/cabinet/edit/(:num)', 'CabinetController::edit/$1');
     $routes->post('/cabinet/edit/(:num)', 'CabinetController::update/$1');
+    $routes->get('/cabinet/(:segment)/(:segment)/(:segment)/edit', 'CabinetController::editByName/$1/$2/$3');
 });
 
 // Profile — any logged-in user (auth filter is global)
@@ -62,7 +63,8 @@ $routes->get('/api/exchanges', 'Home::exchangeSearch');
 $routes->get('/api/nearby', 'Home::nearbyExchanges');
 $routes->get('/exchange/(:segment)/(:segment)/export', 'Home::exportExchange/$1/$2');
 $routes->get('/exchange/(:segment)/(:segment)', 'Home::exchangeDetail/$1/$2');
-$routes->get('/cabinet/(:num)', 'Home::cabinet/$1');
+$routes->get('/cabinet/(:segment)/(:segment)/(:segment)', 'Home::cabinetByName/$1/$2/$3');
+$routes->get('/cabinet/(:num)', 'Home::cabinet/$1'); // old numeric links — redirects to the named URL
 
 // Admin dashboard
 $routes->group('', ['filter' => 'admin'], function($routes) {

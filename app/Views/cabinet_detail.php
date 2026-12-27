@@ -22,7 +22,13 @@
                 </span>
             </div>
             <?php if (in_array(session()->get('role'), ['editor', 'admin'])): ?>
-                <a href="/cabinet/edit/<?= $cabinet['id'] ?>" class="btn-s-ghost" style="padding:.3rem .9rem; font-size:.75rem;">Edit</a>
+                <?php
+                    // Numeric page URL means the named one doesn't lead to this row, so edit by id too
+                    $editPath = uri_string() === 'cabinet/' . $cabinet['id']
+                        ? '/cabinet/edit/' . $cabinet['id']
+                        : cabinet_path($cabinet) . '/edit';
+                ?>
+                <a href="<?= $editPath ?>" class="btn-s-ghost" style="padding:.3rem .9rem; font-size:.75rem;">Edit</a>
             <?php endif ?>
         </div>
     </div>
@@ -127,7 +133,7 @@
         exchange: <?= json_encode($cabinet['exchange']) ?>,
         cab:      <?= json_encode($cabinet['cab']) ?>,
         db_name:  <?= json_encode($cabinet['db_name']) ?>,
-        url:      '/cabinet/<?= (int) $cabinet['id'] ?>',
+        url:      <?= json_encode(cabinet_path($cabinet), JSON_UNESCAPED_SLASHES) ?>,
         ts:       Date.now()
     };
     try {

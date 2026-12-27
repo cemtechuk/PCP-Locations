@@ -136,9 +136,23 @@ class Home extends BaseController
     }
 
     // ---------------------------------------------------------------
-    // Cabinet detail
+    // Cabinet detail — GET /cabinet/:db/:exchange/:cab
     // ---------------------------------------------------------------
-    public function cabinet(int $id): string
+    public function cabinetByName(string $db, string $exchange, string $cab): string
+    {
+        $cabinet = $this->model->findByName(urldecode($db), urldecode($exchange), urldecode($cab));
+
+        if (! $cabinet) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Cabinet not found.');
+        }
+
+        return $this->renderCabinet($cabinet);
+    }
+
+    // ---------------------------------------------------------------
+    // Old numeric links — GET /cabinet/:id
+    // ---------------------------------------------------------------
+    public function cabinet(int $id): string|\CodeIgniter\HTTP\RedirectResponse
     {
         $cabinet = $this->model->find($id);
 
@@ -146,6 +160,20 @@ class Home extends BaseController
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Cabinet not found.');
         }
 
+        $path  = cabinet_path($cabinet);
+        $named = $this->model->findByName($cabinet['db'], $cabinet['exchange'], $cabinet['cab']);
+
+        // Render in place when the named URL can't lead back to this exact row
+        // (unroutable characters, or a duplicate of another cabinet).
+        if ($path === '/cabinet/' . $id || (int) ($named['id'] ?? 0) !== $id) {
+            return $this->renderCabinet($cabinet);
+        }
+
+        return redirect()->to($path);
+    }
+
+    private function renderCabinet(array $cabinet): string
+    {
         return view('cabinet_detail', [
             'title'      => $cabinet['exchange'] . ' ' . $cabinet['cab'] . ' — PCP Locations',
             'cabinet'    => $cabinet,

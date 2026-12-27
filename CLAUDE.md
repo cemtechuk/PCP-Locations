@@ -56,6 +56,14 @@ Three overlapping filter layers protect routes (defined in `app/Config/Filters.p
 - `admin` — session role must be `admin`; gates user management and API key management
 - `apikey` — applied to `api/v1/*`; validates `X-API-Key` header against the `api_keys` table (no session)
 
+### Web URLs
+
+- Exchange: `/exchange/{db}/{exchange}`
+- Cabinet: `/cabinet/{db}/{exchange}/{cab}` (edit: append `/edit`). Cab numbers repeat across exchanges, so the exchange must be in the URL.
+- Always build cabinet links with `cabinet_path($cabinet)` (`app/Helpers/cabinet_helper.php`), never from the id.
+- `/cabinet/{id}` still works and redirects to the named URL. It renders in place only when the named URL can't reach that row (duplicate, or characters the router rejects).
+- Creating or renaming a cabinet to a cab number already used in that exchange is rejected.
+
 ### Controllers
 
 - `Home` — public web UI: exchange search (AJAX), nearby exchanges (GPS/AJAX), exchange detail page, cabinet detail page

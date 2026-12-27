@@ -34,7 +34,7 @@ An **Export CSV** button downloads the current exchange's cabinets as a CSV file
 
 ### Public — Cabinet Detail
 
-URL: `/cabinet/{id}`
+URL: `/cabinet/{db}/{exchange}/{cab}` (e.g. `/cabinet/CL/HACKNEY/P1`). Old `/cabinet/{id}` links redirect here.
 
 Full detail for a single cabinet:
 

@@ -119,6 +119,12 @@ class CabinetController extends BaseController
         $exchange = strtoupper(trim($this->request->getPost('exchange')));
         $cab      = strtoupper(trim($this->request->getPost('cab')));
 
+        if ($this->model->findByName($db, $exchange, $cab)) {
+            return redirect()->back()
+                ->with('errors', ['cab' => 'Cabinet "' . $cab . '" already exists in this exchange.'])
+                ->withInput();
+        }
+
         $id = $this->model->insert([
             'db'       => $db,
             'db_name'  => trim($this->request->getPost('db_name')),
@@ -134,6 +140,18 @@ class CabinetController extends BaseController
 
         return redirect()->to('/exchange/' . urlencode($db) . '/' . urlencode($exchange))
             ->with('success', 'Cabinet added.');
+    }
+
+    // GET /cabinet/CL/HACKNEY/P1/edit
+    public function editByName(string $db, string $exchange, string $cab): string
+    {
+        $cabinet = $this->model->findByName(urldecode($db), urldecode($exchange), urldecode($cab));
+
+        if (! $cabinet) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Cabinet not found.');
+        }
+
+        return $this->edit((int) $cabinet['id']);
     }
 
     // GET /cabinet/edit/123
@@ -179,6 +197,13 @@ class CabinetController extends BaseController
 
         $newCab = strtoupper(trim($this->request->getPost('cab')));
 
+        if ($newCab !== strtoupper($cabinet['cab'])
+            && $this->model->findByName($cabinet['db'], $cabinet['exchange'], $newCab)) {
+            return redirect()->back()
+                ->with('errors', ['cab' => 'Cabinet "' . $newCab . '" already exists in this exchange.'])
+                ->withInput();
+        }
+
         $this->model->update($id, [
             'cab'     => $newCab,
             'address' => trim($this->request->getPost('address')),
@@ -189,7 +214,7 @@ class CabinetController extends BaseController
 
         $this->audit->record('updated', 'cabinet', $id, "Updated cabinet {$cabinet['exchange']} {$newCab}");
 
-        return redirect()->to('/cabinet/' . $id)->with('success', 'Cabinet updated.');
+        return redirect()->to(cabinet_path(['cab' => $newCab] + $cabinet))->with('success', 'Cabinet updated.');
     }
 
     // POST /exchange/delete/:db/:exchange  — editor+

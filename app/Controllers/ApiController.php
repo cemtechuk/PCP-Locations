@@ -153,7 +153,7 @@ class ApiController extends BaseController
             'lat'      => $c['lat'] ? (float) $c['lat'] : null,
             'lng'      => $c['lng'] ? (float) $c['lng'] : null,
             'notes'    => $c['notes'] ?: null,
-            'url'      => base_url('cabinet/' . $c['id']),
+            'url'      => base_url(ltrim(cabinet_path($c), '/')),
         ];
     }
 }

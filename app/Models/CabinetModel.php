@@ -124,6 +124,21 @@ class CabinetModel extends Model
             ->countAllResults() > 0;
     }
 
+    /**
+     * One cabinet by its natural key. Lowest id wins if duplicates exist.
+     */
+    public function findByName(string $db, string $exchange, string $cab): ?array
+    {
+        return $this->db->table('cabinets')
+            ->where('db', $db)
+            ->where('exchange', $exchange)
+            ->where('cab', $cab)
+            ->orderBy('id', 'ASC')
+            ->limit(1)
+            ->get()
+            ->getRowArray();
+    }
+
     public function getTotalCount(): int
     {
         return $this->countAll();
