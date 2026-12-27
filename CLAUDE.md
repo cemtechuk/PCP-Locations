@@ -58,9 +58,12 @@ Three overlapping filter layers protect routes (defined in `app/Config/Filters.p
 
 ### Web URLs
 
-- Exchange: `/exchange/{db}/{exchange}`
-- Cabinet: `/cabinet/{db}/{exchange}/{cab}` (edit: append `/edit`). Cab numbers repeat across exchanges, so the exchange must be in the URL.
-- Always build cabinet links with `cabinet_path($cabinet)` (`app/Helpers/cabinet_helper.php`), never from the id.
+- Exchange: `/{db}/{exchange}`, e.g. `/sm/stotfold` (CSV: append `/export`)
+- Cabinet: `/{db}/{exchange}/{cab}`, e.g. `/sm/stotfold/p1`; the exchange building is `/sm/stotfold/exch` (edit: append `/edit`)
+- URLs are lowercase; stored names are uppercase, so lookups uppercase the segments.
+- Always build links with `exchange_path($db, $exchange)` and `cabinet_path($cabinet)` (`app/Helpers/cabinet_helper.php`).
+- These routes are catch-alls and must stay last in `Routes.php`; add new fixed routes above them.
+- Old `/exchange/{db}/{exchange}` and `/cabinet/{db}/{exchange}/{cab}` links redirect.
 - `/cabinet/{id}` still works and redirects to the named URL. It renders in place only when the named URL can't reach that row (duplicate, or characters the router rejects).
 - Creating or renaming a cabinet to a cab number already used in that exchange is rejected.
 

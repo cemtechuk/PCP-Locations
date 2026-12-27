@@ -7,7 +7,7 @@
         <div class="s-label mb-2">
             <a href="/" style="color:#999; text-decoration:none;">INDEX</a>
             <span style="color:#ddd; margin:0 .5rem;">/</span>
-            <a href="/exchange/<?= urlencode($cabinet['db']) ?>/<?= urlencode($cabinet['exchange']) ?>"
+            <a href="<?= exchange_path($cabinet['db'], $cabinet['exchange']) ?>"
                style="color:#999; text-decoration:none; letter-spacing:.06em;"><?= esc($cabinet['exchange']) ?></a>
             <span style="color:#ddd; margin:0 .5rem;">/</span>
             <?= esc($cabinet['cab']) ?>
@@ -43,7 +43,7 @@
                     <tr>
                         <td style="color:#999; font-family:'Share Tech Mono',monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; width:110px;">Exchange</td>
                         <td>
-                            <a href="/exchange/<?= urlencode($cabinet['db']) ?>/<?= urlencode($cabinet['exchange']) ?>">
+                            <a href="<?= exchange_path($cabinet['db'], $cabinet['exchange']) ?>">
                                 <?= esc($cabinet['exchange']) ?>
                             </a>
                         </td>
@@ -93,7 +93,7 @@
             <?php endif ?>
 
             <div style="margin-top:1.5rem;">
-                <a href="/exchange/<?= urlencode($cabinet['db']) ?>/<?= urlencode($cabinet['exchange']) ?>"
+                <a href="<?= exchange_path($cabinet['db'], $cabinet['exchange']) ?>"
                    style="font-family:'Share Tech Mono',monospace; font-size:.72rem; color:#999; text-decoration:none; letter-spacing:.06em; text-transform:uppercase;">
                     &larr; Back to <?= esc($cabinet['exchange']) ?>
                 </a>

@@ -76,7 +76,7 @@
                 <thead><tr><th>Exchange</th><th style="text-align:right;">Cabs</th></tr></thead>
                 <tbody>
                 <?php foreach ($topExchanges as $ex): ?>
-                <tr onclick="window.location.href='/exchange/<?= urlencode($ex['db']) ?>/<?= urlencode($ex['exchange']) ?>'"
+                <tr onclick="window.location.href='<?= exchange_path($ex['db'], $ex['exchange']) ?>'"
                     style="cursor:pointer;">
                     <td>
                         <span class="cab-id"><?= esc($ex['exchange']) ?></span>

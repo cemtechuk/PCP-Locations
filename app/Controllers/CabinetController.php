@@ -71,7 +71,7 @@ class CabinetController extends BaseController
 
         $this->audit->record('created', 'exchange', (int) $id, "Created exchange {$db}/{$exchange}");
 
-        return redirect()->to('/exchange/' . urlencode($db) . '/' . urlencode($exchange))
+        return redirect()->to(exchange_path($db, $exchange))
             ->with('success', 'Exchange created. You can now add cabinets to it.');
     }
 
@@ -138,11 +138,11 @@ class CabinetController extends BaseController
 
         $this->audit->record('created', 'cabinet', (int) $id, "Created cabinet {$exchange} {$cab}");
 
-        return redirect()->to('/exchange/' . urlencode($db) . '/' . urlencode($exchange))
+        return redirect()->to(exchange_path($db, $exchange))
             ->with('success', 'Cabinet added.');
     }
 
-    // GET /cabinet/CL/HACKNEY/P1/edit
+    // GET /cl/hackney/p1/edit
     public function editByName(string $db, string $exchange, string $cab): string
     {
         $cabinet = $this->model->findByName(urldecode($db), urldecode($exchange), urldecode($cab));

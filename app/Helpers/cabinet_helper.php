@@ -1,23 +1,31 @@
 <?php
 
+if (! function_exists('exchange_path')) {
+    /**
+     * Site-relative URL of an exchange page, e.g. /cl/hackney.
+     */
+    function exchange_path(string $db, string $exchange): string
+    {
+        return '/' . urlencode(strtolower($db)) . '/' . urlencode(strtolower($exchange));
+    }
+}
+
 if (! function_exists('cabinet_path')) {
     /**
-     * Site-relative URL of a cabinet page, e.g. /cabinet/CL/HACKNEY/P1.
+     * Site-relative URL of a cabinet page, e.g. /cl/hackney/p1
+     * (or /cl/hackney/exch for the exchange building).
      *
-     * Cab numbers repeat across exchanges, so the exchange is part of the URL.
      * Names containing characters the router rejects (e.g. a slash) fall back
-     * to the numeric form, which the cabinet page still serves.
+     * to /cabinet/{id}, which the cabinet page still serves.
      */
     function cabinet_path(array $cabinet): string
     {
-        $segments = [$cabinet['db'], $cabinet['exchange'], $cabinet['cab']];
-
-        foreach ($segments as $segment) {
+        foreach ([$cabinet['db'], $cabinet['exchange'], $cabinet['cab']] as $segment) {
             if (preg_match('/\A[a-z0-9 ~.:_\-]+\z/i', $segment) !== 1) {
                 return '/cabinet/' . (int) $cabinet['id'];
             }
         }
 
-        return '/cabinet/' . implode('/', array_map('urlencode', $segments));
+        return exchange_path($cabinet['db'], $cabinet['exchange']) . '/' . urlencode(strtolower($cabinet['cab']));
     }
 }

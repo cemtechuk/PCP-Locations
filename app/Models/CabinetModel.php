@@ -130,9 +130,9 @@ class CabinetModel extends Model
     public function findByName(string $db, string $exchange, string $cab): ?array
     {
         return $this->db->table('cabinets')
-            ->where('db', $db)
-            ->where('exchange', $exchange)
-            ->where('cab', $cab)
+            ->where('db', strtoupper($db))
+            ->where('exchange', strtoupper($exchange))
+            ->where('cab', strtoupper($cab))
             ->orderBy('id', 'ASC')
             ->limit(1)
             ->get()

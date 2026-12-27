@@ -9,7 +9,7 @@
         <div class="s-label mb-1">
             <a href="/" style="color:#999; text-decoration:none;">Index</a>
             <span style="color:#ddd; margin:0 .5rem;">/</span>
-            <a href="/exchange/<?= urlencode($db) ?>/<?= urlencode($exchange) ?>"
+            <a href="<?= exchange_path($db, $exchange) ?>"
                style="color:#999; text-decoration:none;"><?= esc($exchange) ?></a>
             <span style="color:#ddd; margin:0 .5rem;">/</span>
             <?= $isEdit ? esc($cabinet['cab']) : 'New Cabinet' ?>
@@ -99,7 +99,7 @@
                 <button type="submit" class="btn-s-primary">
                     <?= $isEdit ? 'Save Changes' : 'Add Cabinet' ?>
                 </button>
-                <a href="/exchange/<?= urlencode($db) ?>/<?= urlencode($exchange) ?>" class="btn-s-ghost">Cancel</a>
+                <a href="<?= exchange_path($db, $exchange) ?>" class="btn-s-ghost">Cancel</a>
             </div>
         </form>
     </div>

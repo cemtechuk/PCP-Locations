@@ -51,7 +51,6 @@ $routes->group('', ['filter' => 'editor'], function($routes) {
     $routes->post('/cabinet/create', 'CabinetController::store');
     $routes->get('/cabinet/edit/(:num)', 'CabinetController::edit/$1');
     $routes->post('/cabinet/edit/(:num)', 'CabinetController::update/$1');
-    $routes->get('/cabinet/(:segment)/(:segment)/(:segment)/edit', 'CabinetController::editByName/$1/$2/$3');
 });
 
 // Profile — any logged-in user (auth filter is global)
@@ -61,13 +60,27 @@ $routes->post('/profile', 'ProfileController::update');
 $routes->get('/', 'Home::index');
 $routes->get('/api/exchanges', 'Home::exchangeSearch');
 $routes->get('/api/nearby', 'Home::nearbyExchanges');
-$routes->get('/exchange/(:segment)/(:segment)/export', 'Home::exportExchange/$1/$2');
-$routes->get('/exchange/(:segment)/(:segment)', 'Home::exchangeDetail/$1/$2');
-$routes->get('/cabinet/(:segment)/(:segment)/(:segment)', 'Home::cabinetByName/$1/$2/$3');
-$routes->get('/cabinet/(:num)', 'Home::cabinet/$1'); // old numeric links — redirects to the named URL
+
+// Old link formats — redirect to the /{db}/{exchange}/{cab} URLs below
+$routes->get('/cabinet/(:num)', 'Home::cabinet/$1');
+$routes->get('/cabinet/(:segment)/(:segment)/(:segment)', static fn (string $db, string $exchange, string $cab) => redirect()->to(
+    exchange_path($db, $exchange) . '/' . urlencode(strtolower($cab))
+));
+$routes->get('/exchange/(:segment)/(:segment)', static fn (string $db, string $exchange) => redirect()->to(
+    exchange_path($db, $exchange)
+));
 
 // Admin dashboard
 $routes->group('', ['filter' => 'admin'], function($routes) {
     $routes->get('/dashboard', 'DashboardController::index');
     $routes->get('/dashboard/export', 'Home::exportAll');
 });
+
+// Exchange and cabinet pages: /{db}/{exchange}/{cab}, e.g. /cl/hackney/p1
+// Keep these last: they match almost any path, so every fixed route must win first.
+// {db} is at most 5 characters (see the cabinets table).
+$db = '([A-Za-z0-9]{1,5})';
+$routes->get("/{$db}/(:segment)", 'Home::exchangeDetail/$1/$2');
+$routes->get("/{$db}/(:segment)/export", 'Home::exportExchange/$1/$2');
+$routes->get("/{$db}/(:segment)/(:segment)", 'Home::cabinetByName/$1/$2/$3');
+$routes->get("/{$db}/(:segment)/(:segment)/edit", 'CabinetController::editByName/$1/$2/$3', ['filter' => 'editor']);

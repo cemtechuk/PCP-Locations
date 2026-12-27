@@ -33,7 +33,7 @@ if ($info['exch_lat'] && $info['exch_lng']) {
                        class="btn-s-primary" style="font-size:.75rem;">+ Add Cabinet</a>
                 <?php endif ?>
                 <a href="<?= $mapsUrl ?>" target="_blank" class="btn-s-ghost">Map</a>
-                <a href="/exchange/<?= urlencode($info['db']) ?>/<?= urlencode($info['exchange']) ?>/export<?= $filter ? '?q=' . urlencode($filter) : '' ?>"
+                <a href="<?= exchange_path($info['db'], $info['exchange']) ?>/export<?= $filter ? '?q=' . urlencode($filter) : '' ?>"
                    class="btn-s-ghost">Export CSV</a>
                 <?php if (in_array(session()->get('role'), ['editor', 'admin'])): ?>
                 <form method="post"

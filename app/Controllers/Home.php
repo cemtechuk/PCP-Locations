@@ -73,7 +73,7 @@ class Home extends BaseController
                 'db'            => $row['db'],
                 'cabinet_count' => (int) $row['cabinet_count'],
                 'distance_km'   => (float) $row['distance_km'],
-                'detail_url'    => '/exchange/' . urlencode($row['db']) . '/' . urlencode($row['exchange']),
+                'detail_url'    => exchange_path($row['db'], $row['exchange']),
             ];
         }, $results);
 
@@ -102,7 +102,7 @@ class Home extends BaseController
                 'exchange'      => $row['exchange'],
                 'cabinet_count' => (int) $row['cabinet_count'],
                 'maps_url'      => $mapsUrl,
-                'detail_url'    => '/exchange/' . urlencode($row['db']) . '/' . urlencode($row['exchange']),
+                'detail_url'    => exchange_path($row['db'], $row['exchange']),
             ];
         }, $results);
 
@@ -114,8 +114,8 @@ class Home extends BaseController
     // ---------------------------------------------------------------
     public function exchangeDetail(string $db, string $exchange): string
     {
-        $db       = urldecode($db);
-        $exchange = urldecode($exchange);
+        $db       = strtoupper(urldecode($db));
+        $exchange = strtoupper(urldecode($exchange));
         $filter   = trim($this->request->getGet('q') ?? '');
 
         $info     = $this->model->getExchangeInfo($db, $exchange);
@@ -136,7 +136,7 @@ class Home extends BaseController
     }
 
     // ---------------------------------------------------------------
-    // Cabinet detail — GET /cabinet/:db/:exchange/:cab
+    // Cabinet detail — GET /:db/:exchange/:cab
     // ---------------------------------------------------------------
     public function cabinetByName(string $db, string $exchange, string $cab): string
     {
@@ -183,12 +183,12 @@ class Home extends BaseController
 
     // ---------------------------------------------------------------
     // CSV export — all cabinets for one exchange
-    // GET /exchange/:db/:exchange/export
+    // GET /:db/:exchange/export
     // ---------------------------------------------------------------
     public function exportExchange(string $db, string $exchange): \CodeIgniter\HTTP\ResponseInterface
     {
-        $db       = urldecode($db);
-        $exchange = urldecode($exchange);
+        $db       = strtoupper(urldecode($db));
+        $exchange = strtoupper(urldecode($exchange));
         $filter   = trim($this->request->getGet('q') ?? '');
 
         $info = $this->model->getExchangeInfo($db, $exchange);

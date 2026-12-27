@@ -35,7 +35,7 @@ class ApiController extends BaseController
             'cabinet_count' => (int) $r['cabinet_count'],
             'lat'           => $r['exch_lat'] ? (float) $r['exch_lat'] : null,
             'lng'           => $r['exch_lng'] ? (float) $r['exch_lng'] : null,
-            'url'           => base_url('exchange/' . urlencode($r['db']) . '/' . urlencode($r['exchange'])),
+            'url'           => base_url(ltrim(exchange_path($r['db'], $r['exchange']), '/')),
         ], $results);
 
         return $this->response->setJSON(['data' => $data, 'count' => count($data)]);
@@ -63,7 +63,7 @@ class ApiController extends BaseController
                 'cabinet_count' => (int) $info['cabinet_count'],
                 'lat'           => $info['exch_lat'] ? (float) $info['exch_lat'] : null,
                 'lng'           => $info['exch_lng'] ? (float) $info['exch_lng'] : null,
-                'url'           => base_url('exchange/' . urlencode($info['db']) . '/' . urlencode($info['exchange'])),
+                'url'           => base_url(ltrim(exchange_path($info['db'], $info['exchange']), '/')),
             ],
             'cabinets' => array_map(fn($c) => $this->formatCabinet($c), $cabinets),
         ]);
@@ -108,7 +108,7 @@ class ApiController extends BaseController
             'lat'           => $r['exch_lat'] ? (float) $r['exch_lat'] : null,
             'lng'           => $r['exch_lng'] ? (float) $r['exch_lng'] : null,
             'distance_km'   => (float) $r['distance_km'],
-            'url'           => base_url('exchange/' . urlencode($r['db']) . '/' . urlencode($r['exchange'])),
+            'url'           => base_url(ltrim(exchange_path($r['db'], $r['exchange']), '/')),
         ], $results);
 
         return $this->response->setJSON(['data' => $data]);

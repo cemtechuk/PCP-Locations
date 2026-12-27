@@ -26,7 +26,7 @@ On page load the browser requests the user's GPS location. If granted, the 3 nea
 
 ### Public — Exchange Detail
 
-URL: `/exchange/{db}/{exchange}` (e.g. `/exchange/CL/HACKNEY`)
+URL: `/{db}/{exchange}` (e.g. `/cl/hackney`). Old `/exchange/...` links redirect here.
 
 Lists all cabinets for that exchange ordered alphanumerically by cabinet ID. Each row shows the cabinet ID, street address, any notes, and a Google Maps link when coordinates are available. A filter input lets you narrow the list by cabinet ID or address fragment.
 
@@ -34,7 +34,7 @@ An **Export CSV** button downloads the current exchange's cabinets as a CSV file
 
 ### Public — Cabinet Detail
 
-URL: `/cabinet/{db}/{exchange}/{cab}` (e.g. `/cabinet/CL/HACKNEY/P1`). Old `/cabinet/{id}` links redirect here.
+URL: `/{db}/{exchange}/{cab}` (e.g. `/cl/hackney/p1`, or `/cl/hackney/exch` for the exchange building). Old `/cabinet/...` links redirect here.
 
 Full detail for a single cabinet:
 
