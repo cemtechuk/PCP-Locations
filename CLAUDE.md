@@ -82,11 +82,11 @@ Base path: `/api/v1/`. All routes require `X-API-Key` header.
 
 | Endpoint | Description |
 |---|---|
-| `GET /api/v1/exchanges` | Search exchanges (`?q=`, `?limit=`) |
+| `GET /api/v1/exchanges` | Search exchanges (`?q=`, `?limit=`); best name match first |
 | `GET /api/v1/exchanges/{db}/{exchange}` | Exchange detail with cabinets |
 | `GET /api/v1/cabinets/{id}` | Single cabinet |
 | `GET /api/v1/nearby?lat=&lng=&limit=` | Nearest exchanges by Haversine |
-| `GET /api/v1/search?exchange=&cab=` | Find a specific cabinet |
+| `GET /api/v1/search?exchange=&cab=` | Find a specific cabinet; an exact exchange name excludes partial matches (`ware` never returns EDGWARE) |
 
 There is also a parallel set of internal AJAX endpoints on `Home` (`/api/exchanges`, `/api/nearby`) used by the web UI — these are session-authenticated (via the global `auth` filter) and return slightly different shapes.
 

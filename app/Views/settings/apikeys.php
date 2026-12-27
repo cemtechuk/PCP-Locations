@@ -97,11 +97,11 @@
 
             <?php
             $endpoints = [
-                ['GET', '/api/v1/exchanges',              'Search exchanges. Params: q (name filter), limit (default 20, max 100).'],
+                ['GET', '/api/v1/exchanges',              'Search exchanges, best match first. Params: q (partial name), limit (default 20, max 100).'],
                 ['GET', '/api/v1/exchanges/{db}/{exch}',  'Full exchange detail with all its cabinets.'],
                 ['GET', '/api/v1/cabinets/{id}',          'Single cabinet by numeric ID.'],
                 ['GET', '/api/v1/nearby',                 'Nearest exchanges. Params: lat, lng, limit (default 3, max 20).'],
-                ['GET', '/api/v1/search',                 'Find a cabinet. Params: exchange (fuzzy), cab (exact, case-insensitive).'],
+                ['GET', '/api/v1/search',                 'Find a cabinet. Params: exchange (exact name if one exists, else partial), cab (exact, case-insensitive).'],
             ];
             foreach ($endpoints as $ep):
             ?>

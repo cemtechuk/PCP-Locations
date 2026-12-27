@@ -140,11 +140,11 @@ X-API-Key: your-key-here
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/v1/exchanges` | List/search exchanges. Params: `q` (name filter), `limit` (default 20, max 100) |
+| GET | `/api/v1/exchanges` | List/search exchanges, best name match first. Params: `q` (partial name), `limit` (default 20, max 100) |
 | GET | `/api/v1/exchanges/{db}/{exchange}` | Exchange detail with all its cabinets |
 | GET | `/api/v1/cabinets/{id}` | Single cabinet by ID |
 | GET | `/api/v1/nearby` | Nearest exchanges. Params: `lat`, `lng` (required), `limit` (default 3, max 20) |
-| GET | `/api/v1/search` | Find a cabinet. Params: `exchange` (fuzzy name match), `cab` (exact, case-insensitive) |
+| GET | `/api/v1/search` | Find a cabinet. Params: `exchange` (exact name if one exists, otherwise partial match), `cab` (exact, case-insensitive) |
 
 All responses are JSON. Exchange and cabinet objects include a `url` field with the canonical web UI link. Error responses use appropriate HTTP status codes (400, 404, 429).
 

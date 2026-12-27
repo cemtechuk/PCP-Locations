@@ -14,6 +14,7 @@ class CabinetModel extends Model
      * Live exchange search — returns exchanges matching the query.
      * Pulls the EXCH row's coordinates via conditional aggregation so the
      * Maps link points to the exchange building, not a cabinet.
+     * Best name match first (see rankByExchange).
      */
     public function searchExchanges(string $query): array
     {
@@ -23,7 +24,7 @@ class CabinetModel extends Model
             $builder->like('exchange', $query);
         }
 
-        return $builder
+        $rows = $builder
             ->select("db, db_name, exchange,
                       COUNT(*) AS cabinet_count,
                       MAX(CASE WHEN UPPER(cab) = 'EXCH' THEN lat END) AS exch_lat,
@@ -32,6 +33,38 @@ class CabinetModel extends Model
             ->orderBy('exchange', 'ASC')
             ->get()
             ->getResultArray();
+
+        return self::rankByExchange($rows, $query);
+    }
+
+    /**
+     * Order rows by how well their exchange name matches the query: exact,
+     * then starts with it, then a later word starts with it, then any other
+     * substring. Keeps "ware" from returning EDGWARE ahead of WARE.
+     * Rows of equal rank keep their existing order.
+     */
+    public static function rankByExchange(array $rows, string $query): array
+    {
+        $query = strtoupper(trim($query));
+
+        if ($query === '') {
+            return $rows;
+        }
+
+        $rank = static function (array $row) use ($query): int {
+            $name = strtoupper($row['exchange']);
+
+            return match (true) {
+                $name === $query                  => 0,
+                str_starts_with($name, $query)    => 1,
+                str_contains($name, ' ' . $query) => 2,
+                default                           => 3,
+            };
+        };
+
+        usort($rows, static fn($a, $b) => $rank($a) <=> $rank($b));
+
+        return $rows;
     }
 
     /**
@@ -170,16 +203,33 @@ class CabinetModel extends Model
     }
 
     /**
-     * Flat cabinet search — fuzzy exchange name, exact cabinet number.
+     * Flat cabinet search by exchange name and exact cabinet number.
      * Allows callers to find a specific cabinet without knowing the db/region.
+     *
+     * If an exchange has exactly the given name, only that name is searched, so
+     * a cabinet missing from WARE is not answered with EDGWARE's. Otherwise the
+     * name is a partial match, best match first.
      */
     public function searchCabinet(string $exchange, string $cab): array
     {
-        return $this->db->table('cabinets')
-            ->like('exchange', $exchange)
+        $exact = $this->db->table('cabinets')
+            ->where('exchange', strtoupper($exchange))
+            ->countAllResults() > 0;
+
+        $builder = $this->db->table('cabinets');
+
+        if ($exact) {
+            $builder->where('exchange', strtoupper($exchange));
+        } else {
+            $builder->like('exchange', $exchange);
+        }
+
+        $rows = $builder
             ->where('UPPER(cab)', strtoupper($cab))
             ->orderBy('exchange', 'ASC')
             ->get()
             ->getResultArray();
+
+        return self::rankByExchange($rows, $exchange);
     }
 }

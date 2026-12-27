@@ -100,7 +100,7 @@
                 <code style="font-size:.85rem;">/api/v1/exchanges</code>
             </div>
             <p style="font-size:.83rem; color:#555; margin-bottom:.6rem;">
-                Search for exchanges by name. The <code>q</code> parameter is a partial match — passing <code>hack</code>, <code>hackn</code>, or <code>hackney</code> all return Hackney exchange. Omit <code>q</code> to return all exchanges. Results are capped at <code>limit</code> (default 20, max 100). Use <code>limit=0</code> for no cap.
+                Search for exchanges by name. The <code>q</code> parameter is a partial match — passing <code>hack</code>, <code>hackn</code>, or <code>hackney</code> all return Hackney exchange. The best match comes first: an exact name, then names starting with <code>q</code>, then the rest. Omit <code>q</code> to return all exchanges. Results are capped at <code>limit</code> (default 20, max 100). Use <code>limit=0</code> for no cap.
             </p>
             <pre style="background:#f4f4f4; border:1px solid #e0e0e0; padding:.8rem 1rem; font-size:.78rem; margin:0;">GET /api/v1/exchanges?q=hackney&limit=5
 GET /api/v1/exchanges?limit=0</pre>
@@ -197,7 +197,7 @@ GET /api/v1/exchanges?limit=0</pre>
                 <code style="font-size:.85rem;">/api/v1/search</code>
             </div>
             <p style="font-size:.83rem; color:#555; margin-bottom:.6rem;">
-                Look up a specific cabinet without needing to know the region code. <code>exchange</code> is a fuzzy match — <code>hackney</code> will match <code>HACKNEY</code>, <code>HACKNEY ATE</code>, <code>HACKNEY UNIT B</code>, etc. <code>cab</code> is an exact match (case-insensitive), so <code>P1</code> returns only P1 and not P10 or P11. If the exchange name is ambiguous and matches more than one exchange, all matching cabinets are returned.
+                Look up a specific cabinet without needing to know the region code. If an exchange has exactly the name given in <code>exchange</code>, only that exchange is searched — <code>ware</code> never returns <code>EDGWARE</code>, and a cabinet that <code>WARE</code> does not have gives a 404. Otherwise it is a partial match, best match first. <code>cab</code> is an exact match (case-insensitive), so <code>P1</code> returns only P1 and not P10 or P11. If the name matches more than one exchange, all matching cabinets are returned, so check <code>exchange</code> and <code>db</code> in the response.
             </p>
             <pre style="background:#f4f4f4; border:1px solid #e0e0e0; padding:.8rem 1rem; font-size:.78rem; margin:0;">GET /api/v1/search?exchange=hackney&cab=P1</pre>
             <div style="background:#f9f9f9; border:1px solid #e0e0e0; border-top:none; padding:.8rem 1rem;">
